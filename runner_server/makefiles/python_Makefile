@@ -1,0 +1,16 @@
+ARCHIVOS = $(wildcard *.py)
+
+# py_compile so that if it fails, fail fast and we get a nice error traceback
+# Then create binary and delete source files so students can't read and print test cases
+# @ --> don't print command to stdout
+build_io: $(ARCHIVOS)
+	/usr/bin/python3 /usr/custom_compileall.py
+
+build_unit_test: $(ARCHIVOS)
+	/usr/bin/python3 /usr/custom_compileall.py
+
+run:
+	/usr/bin/python3 custom_IO_main.pyc
+
+run_unit_test:
+	/usr/bin/python3 unit_test_wrapper.pyc

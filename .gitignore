@@ -5,3 +5,4 @@ venv/
 
 target/
 PRUEBARUST/
+runner_server/shared/shared/

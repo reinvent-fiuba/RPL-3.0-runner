@@ -1,4 +1,4 @@
-FROM python:3.7-alpine
+FROM python:3.13-alpine
 
 WORKDIR /app
 
@@ -6,8 +6,9 @@ COPY requirements.txt ./
 
 ENV PYTHONUNBUFFERED=1
 
-RUN pip3 install -r requirements.txt
+RUN pip3 install --no-cache-dir -r requirements.txt
 
 COPY . ./
 
-ENTRYPOINT ["python3", "rabbitmq_receive.py"]
+# Concurrency comes from WORKER_CONCURRENCY (celery_app.py), not a -c flag, so it can be set per deployment.
+ENTRYPOINT ["celery", "-A", "celery_app", "worker", "--loglevel=info"]
